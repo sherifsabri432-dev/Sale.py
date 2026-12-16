@@ -1,0 +1,15 @@
+import csv, os
+
+file = "superstore_clean.csv"
+if not os.path.exists(file):
+    print("Copy superstore_clean.csv into this folder first.")
+    raise SystemExit
+
+rows = list(csv.DictReader(open(file, encoding="utf-8-sig")))
+total = sum(float(r["Sales"]) for r in rows)
+profit = sum(float(r["Profit"]) for r in rows)
+
+print("Order lines:", len(rows))
+print("Total sales: ${:,.0f}".format(total))
+print("Total profit: ${:,.0f}".format(profit))
+print("Profit margin: {:.1f}%".format(profit / total * 100))
